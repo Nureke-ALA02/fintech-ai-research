@@ -1,0 +1,17 @@
+
+audit:
+  source_files:
+    - "src/research/benchmark.py"
+    - "src/research/workload.py"
+    - "scripts/run_benchmark.py"
+
+  jsonl_file: "outputs/tables/benchmark_run.jsonl"
+  summary_file: "outputs/tables/benchmark_summary.json"
+  report_file: "outputs/tables/audit_report.json"
+
+  expected_warmup_runs: 5
+  minimum_measured_runs: 100
+
+  timing:
+    max_coefficient_of_variation: 0.20
+    min_success_rate_percent: 95

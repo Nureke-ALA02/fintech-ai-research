@@ -1,0 +1,8 @@
+
+benchmark:
+  name: "ai_productivity_data_processing"
+  warmup_runs: 5
+  measured_runs: 100
+  input_size: 10000
+  output_file: "outputs/tables/benchmark_run.jsonl"
+  summary_file: "outputs/tables/benchmark_summary.json"
