@@ -1,0 +1,27 @@
+
+input_file: "data/raw/test_run.jsonl"
+
+output_file: "data/processed/benchmark_cleaned.jsonl"
+summary_file: "outputs/tables/data_quality_report.json"
+outliers_file: "outputs/tables/outliers.jsonl"
+
+required_fields:
+  - phase
+
+latency_field: "elapsed_ms"
+phase_field: "phase"
+benchmark_phase: "benchmark"
+warmup_phase: "warmup"
+
+# HTTP-коды и ошибки приложения считаются неуспешными запросами.
+error_http_statuses:
+  - 429
+  - 500
+  - 504
+
+# IQR: помечаем значения за пределами Q1 - 1.5*IQR и Q3 + 1.5*IQR.
+outlier_method: "iqr"
+iqr_multiplier: 1.5
+
+# Порог для предупреждения, а не автоматического удаления.
+max_error_rate_percent: 5.0
