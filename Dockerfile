@@ -1,19 +1,31 @@
-FROM python:3.11-slim
 
-RUN apt-get update && apt-get install -y --no-install-recommends \
-    build-essential \
-    git \
-    curl \
-    && rm -rf /var/lib/apt/lists/*
+FROM python:3.11.18-slim-bookworm
 
-WORKDIR /app
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PIP_DISABLE_PIP_VERSION_CHECK=1 \
+    PIP_NO_CACHE_DIR=1
 
-COPY requirements.txt .
-RUN pip install --no-cache-dir --upgrade pip && \
-    pip install --no-cache-dir -r requirements.txt
+WORKDIR /workspace
 
-COPY . /app
+RUN groupadd --system research \
+    && useradd --system --gid research --create-home research \
+    && mkdir -p /workspace \
+    && chown -R research:research /workspace
+
+COPY requirements.txt /tmp/requirements.txt
+
+RUN python -m pip install --upgrade pip==24.3.1 \
+    && python -m pip install -r /tmp/requirements.txt \
+    && python -m pip check
 
 EXPOSE 8888
 
-CMD ["jupyter", "lab", "--ip=0.0.0.0", "--port=8888", "--no-browser", "--allow-root", "--ServerApp.token=''"]
+USER research
+
+CMD ["jupyter", "lab", \
+     "--ip=0.0.0.0", \
+     "--port=8888", \
+     "--no-browser", \
+     "--ServerApp.root_dir=/workspace", \
+     "--ServerApp.open_browser=False"]
