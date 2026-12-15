@@ -1,308 +1,279 @@
+
 # The Impact of AI Adoption on Employee Productivity and Work Efficiency
 
-[![Python 3.11](https://img.shields.io/badge/Python-3.11-blue.svg)](https://www.python.org/downloads/release/python-3110/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Research](https://img.shields.io/badge/Research-Empirical%20Study-green.svg)](#research-objectives)
+**Authors:** Nurkassym Nurdaulet and Tursyn Zhaniya
 
-**Authors:** Nurkassym Nurdaulet, Tursyn Zhaniya
-
----
+![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)
+![Status: Research in Progress](https://img.shields.io/badge/Status-Research%20in%20Progress-orange.svg)
+![Python](https://img.shields.io/badge/Python-3.11%2B-blue.svg)
+![Research](https://img.shields.io/badge/Focus-Statistical%20Analysis-purple.svg)
 
 ## 1. Project Overview
 
-This project investigates the relationship between the adoption of artificial intelligence (AI) tools and employee productivity and work efficiency in IT companies.
+Artificial intelligence (AI) tools are increasingly being incorporated into everyday work. They may help employees complete tasks, organize information, generate content, and support decision-making. However, the relationship between AI adoption and employee productivity or work efficiency should be evaluated using empirical evidence rather than assumed in advance.
 
-The repository contains a Python-based data processing pipeline, synthetic data generation utilities, feature engineering functions, and a benchmarking framework. These components support the preparation and systematic analysis of data related to AI usage frequency, perceived productivity, perceived efficiency, and task completion time.
+This project investigates the relationship between the frequency of AI use and employees' perceived productivity and work efficiency. It follows a quantitative research approach based on a publicly available dataset, descriptive statistics, data visualization, and statistical hypothesis testing.
 
-The project aims to establish a reproducible research workflow in which data preparation, feature construction, and computational performance measurements can be executed and evaluated consistently.
+The project is designed to support transparent, reproducible analysis. The dataset source, data-processing procedures, statistical methods, and limitations should be documented before empirical conclusions are reported.
 
-**Research topic:** The impact of AI adoption on employee productivity and work efficiency.
+### Research Aim
 
-## 2. Research Objectives
+The primary aim is to investigate whether employees who use AI more frequently report different levels of perceived productivity and work efficiency.
 
-The study focuses on the following research questions:
+### Research Questions
 
 - **RQ1:** How do employees integrate AI technologies into their daily work processes?
-- **RQ2:** What relationship exists between the frequency of AI use and employees' perceived productivity?
-- **RQ3:** What relationship exists between the frequency of AI use and employees' perceived work efficiency?
+- **RQ2:** What relationship exists between the frequency of AI use and perceived employee productivity?
+- **RQ3:** What relationship exists between the frequency of AI use and perceived work efficiency?
 
-The study examines whether more frequent AI use is associated with higher perceived productivity and work efficiency.
+RQ1 can only be fully addressed if the selected dataset contains information about employees' AI-related tasks or use cases.
 
 ### Research Hypotheses
 
-- **H1:** The frequency of AI use is positively associated with employees' perceived productivity.
-- **H2:** The frequency of AI use is positively associated with employees' perceived work efficiency.
+- **H1:** AI usage frequency is positively associated with perceived employee productivity.
+- **H2:** AI usage frequency is positively associated with perceived work efficiency.
 
-These hypotheses require empirical evaluation. Their validity should be determined from the collected research data rather than assumed in advance.
+The hypotheses will be evaluated using the available data. Neither hypothesis is assumed to be supported in advance. A statistically significant association does not establish causation.
 
-## 3. Methodology
+## 2. Research Methodology
 
-The project follows a structured data analysis workflow.
+The planned workflow consists of the following stages:
 
-### 3.1 Data Collection and Preparation
+1. Identify and document a suitable public dataset.
+2. Inspect the dataset schema, provenance, licensing conditions, and data quality.
+3. Clean and validate the variables required for the research questions.
+4. Calculate descriptive statistics and inspect distributions.
+5. Visualize the relationships between AI usage frequency and the two outcome variables.
+6. Test H1 and H2 using an appropriate statistical method.
+7. Report effect estimates, sample sizes, p-values, and limitations.
 
-The pipeline supports reading survey data from a CSV file. If the expected raw data file is unavailable, a synthetic dataset can be generated for development and testing purposes.
+Spearman's rank correlation may be appropriate when variables are measured using ordinal scales or when the assumptions of Pearson correlation are not suitable. The final method will depend on the dataset and its measurement scales.
 
-The preprocessing stage removes rows containing missing values and saves the resulting dataset in CSV format.
+The default significance level is planned to be **α = 0.05**. The analysis should also consider effect size, missing data, multiple testing where applicable, and the distinction between statistical and practical significance.
 
-### 3.2 Synthetic Data Generation
+No empirical findings are reported in this README until the dataset has been identified, validated, and analyzed.
 
-Synthetic data are generated to test the pipeline before real survey data are available. The generated variables include:
+## 3. Repository Structure
 
-- Employee identifier
-- Developer seniority
-- Frequency of AI use
-- Perceived productivity
-- Perceived work efficiency
-- Task completion time
-
-Synthetic data are intended for software testing and methodological development. They must not be treated as observations from real employees or used as empirical evidence for the research hypotheses.
-
-### 3.3 Feature Engineering
-
-The feature engineering module derives additional variables from the input dataset:
-
-- `is_heavy_ai_user`: a binary indicator equal to 1 when AI usage frequency is at least 4, and 0 otherwise.
-- `perf_efficiency_index`: the arithmetic mean of perceived productivity and perceived work efficiency.
-
-These features support subsequent exploratory analysis and statistical evaluation.
-
-### 3.4 Benchmarking and Reproducibility
-
-The benchmarking framework measures the execution time of selected data processing operations. It separates warm-up runs from measured runs and records execution metadata and success status in JSON Lines (JSONL) format.
-
-The benchmark is intended to support reproducible computational performance evaluation. Its measurements describe software execution time and do not directly measure the effect of AI adoption on employee productivity.
-
-## 4. Technology Stack
-
-| Technology | Purpose |
-|---|---|
-| Python | Main programming language |
-| NumPy | Numerical operations and synthetic data generation |
-| Pandas | Tabular data processing and CSV input/output |
-| PyYAML | Reading benchmark configuration from YAML |
-| Pytest | Automated testing |
-| JSONL | Recording individual benchmark measurements |
-| Docker | Optional containerized execution, if configured |
-
-## 5. Repository Structure
+The repository is organized to separate data, reusable source code, exploratory analysis, configuration, and generated results.
 
 ```text
 fintech-ai-research/
+├── .github/
+│   └── workflows/
+│       └── tests.yml
+├── configs/
+│   └── analysis.yaml
 ├── data/
 │   ├── raw/
-│   └── processed/
-│       └── cleaned_dataset.csv
+│   ├── interim/
+│   ├── processed/
+│   └── README.md
 ├── docs/
-│   └── domain_model.md
+│   ├── data_dictionary.md
+│   ├── data_sources.md
+│   └── methodology.md
 ├── notebooks/
-│   └── 01_exploratory_analysis.ipynb
+│   └── 01_exploratory_data_analysis.ipynb
 ├── outputs/
+│   ├── figures/
 │   └── tables/
-│       ├── benchmark_metrics.jsonl
-│       ├── benchmark_run.jsonl
-│       ├── hypothesis_results.csv
-│       └── metrics_summary.csv
 ├── reports/
+├── scripts/
+│   ├── run_analysis.py
+│   └── validate_data.py
 ├── src/
-│   ├── data/
-│   │   ├── __init__.py
-│   │   └── data_loader.py
-│   ├── features/
-│   │   ├── __init__.py
-│   │   └── build_features.py
-│   ├── stats/
-│   │   ├── __init__.py
-│   │   └── hypothesis_testing.py
-│   ├── __init__.py
-│   ├── benchmark_runner.py
-│   ├── process_data.py
-│   └── visualize.py
+│   └── research/
+│       ├── __init__.py
+│       ├── data_loader.py
+│       ├── preprocessing.py
+│       ├── descriptive_statistics.py
+│       ├── hypothesis_testing.py
+│       └── visualization.py
 ├── tests/
-│   ├── test_benchmark.py
-│   └── test_data_loader.py
+│   ├── test_data_loader.py
+│   ├── test_preprocessing.py
+│   └── test_hypothesis_testing.py
+├── .dockerignore
 ├── .gitignore
-├── Dockerfile
-├── docker-compose.yml
 ├── LICENSE
 ├── README.md
+├── pyproject.toml
 └── requirements.txt
 ```
 
-*Note: The structure above describes the intended project layout. Some files, including raw datasets and generated outputs, may not exist until the corresponding workflow has been executed.*
+Some entries represent the planned structure and may not exist yet.
 
-## 6. Installation
+| Directory or file | Purpose |
+|---|---|
+| `data/raw/` | Original dataset files, kept unchanged where permitted. |
+| `data/interim/` | Intermediate data produced during processing. |
+| `data/processed/` | Validated data used for statistical analysis. |
+| `src/research/` | Reusable data-processing, statistical, and visualization functions. |
+| `notebooks/` | Exploratory analysis and documented research experiments. |
+| `configs/` | Analysis parameters and configuration settings. |
+| `scripts/` | Command-line entry points for validation and analysis. |
+| `tests/` | Automated tests for data handling and statistical functions. |
+| `outputs/figures/` | Generated research visualizations. |
+| `outputs/tables/` | Descriptive statistics and hypothesis-testing results. |
+| `docs/` | Methodology, data sources, and variable definitions. |
+| `requirements.txt` | Python package dependencies. |
+| `pyproject.toml` | Project metadata and tool configuration. |
 
-### Prerequisites
+## 4. System Requirements and Prerequisites
 
-- Python 3.11 or a compatible Python version
-- Git
-- pip
+### Software
 
-### Step 1: Clone the repository
+- **Operating systems:** Windows 10/11, Linux, or macOS.
+- **Python:** 3.11 or later is recommended.
+- **Package manager:** `pip` and Python's `venv` module.
+- **Version control:** Git.
+- **Repository hosting:** GitHub.
+- **Core libraries:** pandas, NumPy, SciPy, Matplotlib, and pytest.
+- **Optional environment:** Jupyter for exploratory analysis.
 
-```bash
-git clone https://github.com/Nureke-ALA02/fintech-ai-research.git
-cd fintech-ai-research
-```
+### Hardware
 
-### Step 2: Create a virtual environment
+The project performs statistical analysis of tabular data and does not require dedicated AI hardware.
 
-On Windows PowerShell:
+| Resource | Requirement |
+|---|---|
+| CPU | Any modern general-purpose processor |
+| RAM | 4 GB minimum; 8 GB or more recommended |
+| Storage | Sufficient space for the dataset, dependencies, and outputs |
+| GPU | Not required |
+| VRAM | Not applicable |
+
+Actual memory and storage requirements depend on the size of the selected public dataset.
+
+### Dataset Prerequisite
+
+A suitable public dataset must be selected and documented before the full analysis can run. Its availability, license, schema, and variables must be checked.
+
+The dataset should contain a measure of AI usage frequency and measures of perceived productivity and work efficiency. If these variables are unavailable, the research questions or dataset choice must be revised transparently.
+
+## 5. Quickstart and Reproducibility Guide
+
+The following three-command sequence assumes that the repository contains the implemented scripts, a configured environment, and the required dataset.
+
+### Step 1 — Create and activate the environment
+
+**Windows PowerShell:**
 
 ```powershell
-python -m venv venv
-.\venv\Scripts\Activate.ps1
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
 ```
 
-On macOS or Linux:
+**Linux/macOS:**
 
 ```bash
-python3 -m venv venv
-source venv/bin/activate
+python3 -m venv .venv
+source .venv/bin/activate
 ```
 
-### Step 3: Install dependencies
+### Step 2 — Install dependencies
 
 ```bash
-python -m pip install --upgrade pip
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
 ```
 
-If `requirements.txt` does not include PyYAML, install it separately:
+### Step 3 — Validate the data and run the analysis
+
+Once `scripts/validate_data.py` and `scripts/run_analysis.py` have been implemented and the documented dataset is available, run:
 
 ```bash
-python -m pip install PyYAML
+python scripts/validate_data.py && python scripts/run_analysis.py
 ```
 
-## 7. Usage
+**Important:** These commands describe the intended workflow. They will only work after the referenced scripts and their input-data configuration have been created. This README does not claim that the pipeline is already implemented or that any experiment has been executed.
 
-Run the following commands from the repository root directory.
+### Reproducibility Checklist
 
-### 7.1 Generate Synthetic Data
+For each reported analysis, document:
 
-```bash
-python -c "from src.data.data_loader import generate_synthetic_data; print(generate_synthetic_data(n_samples=100).head())"
+- Dataset title, source URL, version, access date, and license.
+- Dataset checksum when practical.
+- Python version and installed package versions.
+- Data-cleaning and exclusion rules.
+- Statistical tests, significance level, and any multiple-testing correction.
+- Sample size used for each analysis.
+- Commands used to generate tables and figures.
+- Known limitations and deviations from the planned methodology.
+
+Do not commit private credentials, restricted datasets, or confidential participant information. Follow the source dataset's license and redistribution terms.
+
+## 6. Expected Results and Benchmark Table
+
+This project evaluates statistical relationships rather than model inference or software-serving performance. Therefore, model accuracy, inference latency, GPU utilization, and VRAM consumption are not primary research metrics.
+
+The following table is a reporting template. All values remain unreported until the analysis is executed on the documented dataset.
+
+| Metric | H1: Productivity | H2: Work Efficiency |
+|---|---:|---:|
+| Number of valid observations (n) | Not yet measured | Not yet measured |
+| Statistical method | To be specified | To be specified |
+| Correlation coefficient | Not yet calculated | Not yet calculated |
+| p-value | Not yet calculated | Not yet calculated |
+| Significance level (α) | 0.05 | 0.05 |
+| Confidence interval | Not yet calculated | Not yet calculated |
+| Conclusion | Pending analysis | Pending analysis |
+
+### Interpretation
+
+- A positive coefficient indicates a positive association under the selected statistical method.
+- A p-value below the pre-specified significance level provides evidence against the corresponding null hypothesis, subject to the test's assumptions.
+- Statistical significance alone does not establish a strong, useful, or causal relationship.
+- A non-significant result does not prove that no relationship exists.
+
+If the dataset does not provide the required variables or sufficient valid observations, the relevant hypothesis must be reported as not testable with the available data.
+
+### Performance Metrics
+
+| Metric | Status | Reason |
+|---|---|---|
+| Accuracy | Not applicable | No predictive ML model is planned. |
+| Inference latency | Not applicable | Model inference is not part of the methodology. |
+| GPU / VRAM usage | Not applicable | Dedicated GPU computation is not required. |
+| Runtime | To be measured if useful | May be recorded as an operational detail, not a research outcome. |
+
+## 7. Limitations and Research Integrity
+
+The findings will depend on the quality, representativeness, and measurement design of the selected public dataset.
+
+Perceived productivity and perceived work efficiency are subjective outcomes and should not automatically be interpreted as objectively measured employee performance. Observational data may also contain confounding factors, selection bias, and measurement error.
+
+The analysis will not claim that AI use causes changes in productivity or efficiency unless a suitable causal research design supports that conclusion.
+
+No synthetic observations will be presented as real employee responses. Any synthetic fixtures used for software tests must be clearly identified as test data and excluded from empirical results.
+
+## 8. Citation
+
+Until the work has a publication venue, DOI, or finalized publication date, cite it as an unpublished research project.
+
+### BibTeX
+
+```bibtex
+@misc{nurkassym_tursyn_ai_productivity,
+  author       = {Nurkassym, Nurdaulet and Tursyn, Zhaniya},
+  title        = {The Impact of AI Adoption on Employee Productivity and Work Efficiency},
+  year         = {2026},
+  howpublished = {Unpublished research project},
+  note         = {Research repository; no DOI assigned}
+}
 ```
 
-This command generates a synthetic dataset containing 100 records and displays its first five rows.
+Replace or extend this citation when a public repository URL, publication, or DOI becomes available. Cite the dataset separately using its own recommended citation.
 
-### 7.2 Preprocess the Dataset
+## 9. License
 
-```bash
-python -c "from src.data.data_loader import load_and_preprocess_data; load_and_preprocess_data()"
-```
+The source code in this repository is intended to be distributed under the **MIT License**. See the [`LICENSE`](LICENSE) file for the complete terms.
 
-The function reads `data/raw/survey_responses.csv` if the file exists. Otherwise, it generates a synthetic dataset. The processed output is saved to `data/processed/cleaned_dataset.csv`.
+The MIT License does not automatically apply to third-party datasets, external documentation, or other materials included or referenced by the project. Their original licensing terms must be respected.
 
-### 7.3 Build Features
+## 10. Authors
 
-```bash
-python -c "from src.data.data_loader import load_and_preprocess_data; from src.features.build_features import build_features; print(build_features(load_and_preprocess_data()).head())"
-```
+- **Nurkassym Nurdaulet**
+- **Tursyn Zhaniya**
 
-This command prepares the dataset, derives the additional features, and displays the resulting records.
-
-### 7.4 Run the Benchmark
-
-If `src/benchmark.py` and `config.yaml` have been configured as described in the project, execute:
-
-```bash
-python -m src.benchmark
-```
-
-The benchmark records individual measurements in `data/raw/test_run.jsonl`. The exact number of records depends on the configured operations and number of measured runs.
-
-## 8. Testing
-
-Automated tests are used to verify the main data processing functions and the expected structure of generated features.
-
-Run the test suite with:
-
-```bash
-python -m pytest -v
-```
-
-The tests cover the following areas:
-
-- Synthetic data generation
-- Feature engineering
-- Data loading and preprocessing
-- Benchmark integration, if an integration test has been implemented
-
-A successful test run indicates that the tested software requirements have passed. It does not, by itself, establish the research hypotheses.
-
-## 9. Benchmarking Protocol
-
-The benchmarking framework is designed to evaluate the execution time of selected computational operations.
-
-The protocol includes:
-
-1. **Configuration:** Define workload size, random seed, warm-up count, and measurement count.
-2. **Warm-up:** Execute operations before recording measurements to reduce the influence of initial execution overhead.
-3. **Measurement:** Record the duration of each measured execution.
-4. **Logging:** Store each measurement as an individual JSON object on a separate line.
-5. **Validation:** Check execution success and record error information when available.
-6. **Reproducibility:** Preserve relevant execution parameters and environment metadata.
-
-Benchmark results may vary with hardware, operating system, Python version, background processes, and data size. Comparisons should therefore be conducted under documented and consistent conditions.
-
-## 10. Data Management and Research Ethics
-
-The project distinguishes between raw input data, processed datasets, synthetic data, and benchmark outputs.
-
-- Raw survey data should be stored separately from processed data.
-- Personal or confidential information must not be committed to a public repository without appropriate authorization and safeguards.
-- Synthetic data should be clearly identified in reports and visualizations.
-- Data cleaning and transformation procedures should be documented.
-- Research findings should be reported transparently, including limitations and results that do not support the hypotheses.
-
-The removal of missing values may introduce bias if missingness is systematic. The preprocessing strategy should therefore be evaluated before drawing substantive conclusions from real survey data.
-
-## 11. Limitations
-
-Several limitations should be considered when interpreting the project outputs:
-
-- Synthetic data cannot establish real-world relationships between AI adoption and employee outcomes.
-- Self-reported productivity and efficiency may differ from objectively measured performance.
-- Correlation between AI usage frequency and productivity does not establish causation.
-- The benchmarking framework evaluates software execution time rather than employee productivity.
-- The representativeness and quality of empirical conclusions depend on the sampling strategy, data quality, and statistical methods used.
-
-These limitations should be addressed when interpreting results and preparing the final research report.
-
-## 12. Expected Research Outputs
-
-The intended outputs of the research workflow include:
-
-- A cleaned and documented dataset
-- Derived features for exploratory analysis
-- Reproducible benchmark logs
-- Descriptive statistics and visualizations
-- Statistical analyses of the research hypotheses
-- A discussion of findings, limitations, and implications
-
-Numerical findings should be added to this README only after the corresponding analyses have been completed and validated.
-
-## 13. Future Work
-
-Potential extensions include:
-
-- Collecting and validating empirical survey data
-- Conducting exploratory data analysis
-- Evaluating the hypotheses using appropriate statistical tests
-- Reporting effect sizes and confidence intervals
-- Investigating differences across developer seniority groups
-- Extending benchmark summaries with median, p95, and p99 execution times
-- Documenting the experimental environment and analysis decisions
-
-## 14. License
-
-This project is distributed under the MIT License, subject to the inclusion of an appropriate `LICENSE` file in the repository.
-
-## 15. Authors
-
-**Nurkassym Nurdaulet**  
-**Tursyn Zhaniya**
-
-Research topic: *The Impact of AI Adoption on Employee Productivity and Work Efficiency*.
+The authors are responsible for documenting the research methodology, maintaining the analysis code, and reporting findings and limitations transparently.
